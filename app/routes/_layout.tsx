@@ -14,8 +14,12 @@ export default function Layout() {
                     <NavLink className="link text-white" to="/">Home</NavLink>
                     <NavLink className="link text-white" to="/lessons">Lessons</NavLink>
                     <NavLink className="link text-white" to="/quiz">Quiz</NavLink>
+                    <NavLink className="link text-white" to="/about_us">About Us</NavLink>
                   </nav>
                 </div>
+              </div>
+              <div className="absolute left-10 top-10">
+                <h1 className="text-3xl font-bold text-white">Aralysis</h1>
               </div>
             </div>
           </div>

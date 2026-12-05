@@ -6,4 +6,5 @@ export default [
         route("quiz", "routes/quiz.tsx"),
         route("lessons", "routes/lessons.tsx"),
         route("lessons/:lessonId", "routes/lesson.tsx"),
+        route("about_us", "routes/about_us.tsx"),
 ])] satisfies RouteConfig;

@@ -36,3 +36,8 @@ nav a.active {
   background-color: var(--color-sky-500);
   color: white;
 }
+
+.figure:hover{
+  transform: scale(1.02);
+  transition: transform 0.3s ease-in-out;
+}
