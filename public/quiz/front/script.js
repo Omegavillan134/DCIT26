@@ -30,7 +30,6 @@ window.addEventListener('click', (e) => {
 
 // 3. Start Quiz (Triggered by modal buttons)
 function startQuiz(quizType) {
-    // Get checked lessons
     const checkedBoxes = document.querySelectorAll('input[name="Lesson"]:checked');
     const selectedLessons = Array.from(checkedBoxes).map(box => box.value);
 
@@ -89,8 +88,46 @@ function displayQuiz() {
     quizQuestionsContainer.innerHTML = html;
 }
 
+// Counts how many questions the user has answered
+function countAnswered() {
+    let answered = 0;
+
+    for (let i = 0; i < currentQuizQuestions.length; i++) {
+        let q = currentQuizQuestions[i];
+
+        if (q.type === "multiple-choice") {
+            // A radio button is selected
+            if (document.querySelector(`input[name="question${i}"]:checked`)) {
+                answered++;
+            }
+        } else if (q.type === "identification") {
+            // The text box is not empty (ignoring spaces)
+            if (document.getElementById(`input${i}`).value.trim() !== "") {
+                answered++;
+            }
+        }
+    }
+
+    return answered;
+}
+
+
 // 5. Check Answers 
 function checkAnswers() {
+    let answered = countAnswered();
+    let total = currentQuizQuestions.length;
+
+    if (answered === 0) {
+        alert("Please answer at least one question before submitting!");
+        return;
+    }
+
+    if (answered < total) {
+    let proceed = confirm(`You only answered ${answered} of ${total} questions. Submit anyway?`);
+    if (!proceed) return;
+}
+    document.querySelector('button[onclick="checkAnswers()"]').disabled = true;
+
     let score = 0; // Counter
 
     // Loop to check answers
@@ -143,6 +180,6 @@ function checkAnswers() {
     
     // Add a "Retake" button to reload the page
     resultHTML += `<button onclick="location.reload()" class="btn btn-primary" style="margin-top: 1rem;">Take Another Quiz</button>`;
-
     document.getElementById('result-display').innerHTML = resultHTML;
+
 }

@@ -9,6 +9,8 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
+  const base = import.meta.env.BASE_URL;
+
   return(
     <div className="flex flex-1 items-center justify-center flex-col">
       <p className="text-6xl font-semibold text-yellow-500 pb-4">WELCOME, Ka Komsay</p>
@@ -22,19 +24,19 @@ export default function Home() {
           <div className="items-start mt-6 grid grid-cols-3 gap-6">
             <Link to="/lessons" className="figure">
               <figure className="relative overflow-hidden rounded-lg shadow-md w-full aspect-video">
-                <img src="/pictures/download.jpg" alt="Team Photo" className="block h-full w-full object-cover" />
+                <img src={`${base}pictures/download.jpg`} alt="Team Photo" className="block h-full w-full object-cover" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-white px-4 py-2 text-sm text-center">Lessons</figcaption>
               </figure>
             </Link>
             <Link to="/quiz" className="figure">
               <figure className="relative overflow-hidden rounded-lg shadow-md w-full aspect-video">
-                <img src="/pictures/download (1).jpg" alt="Team Photo" className="block h-full w-full object-cover" />
+                <img src={`${base}pictures/download-1.jpg`} alt="Team Photo" className="block h-full w-full object-cover" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-white px-4 py-2 text-sm text-center">Quiz</figcaption>
               </figure>
             </Link>
             <Link to="/about_us" className="figure">
               <figure className="relative overflow-hidden rounded-lg shadow-md w-full aspect-video">
-                <img src="/pictures/about_us.png" alt="Team Photo" className="block h-full w-full object-cover" />
+                <img src={`${base}pictures/about_us.png`} alt="Team Photo" className="block h-full w-full object-cover" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-white px-4 py-2 text-sm text-center">About Us</figcaption>
               </figure>
             </Link>

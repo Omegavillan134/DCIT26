@@ -5,7 +5,7 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Quiz() {
-  const quizSrc = `${import.meta.env.BASE_URL}quiz/quiz.html`;
+  const quizSrc = `${import.meta.env.BASE_URL}quiz/front/quiz.html`;
 
   return (
     <div className="w-full">
